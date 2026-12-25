@@ -4,7 +4,7 @@ An interactive brain-MRI classifier that shows what the model predicts, where it
 
 > **For learning only.** This is not a medical device. Do not use it to diagnose anyone.
 
-![Test scans and their Grad-CAM heat maps](docs/gradcam.png)
+![Test scans and their Grad-CAM heat maps](gradcam.png)
 
 ## What you can do
 
@@ -25,6 +25,33 @@ Test accuracy **93.0%**, macro F1 **0.929**, on 1578 test images. Trained on 450
 | pituitary | 0.978 | 0.995 | 0.986 | 400 |
 <!-- /RESULTS -->
 
+![Confusion matrix on the test images](confusion_matrix.png)
+
+## Where the model fails
+
+The 93.0% accuracy hides an uneven kind of mistake. When this model is wrong, it is usually because it **missed a tumour**.
+
+- **64 of 1,178 tumour scans (5.4%) were called "no tumour".** That is 39 of 383 gliomas (10.2%) and 25 of 395 meningiomas (6.3%). No pituitary tumour was called "no tumour".
+- **The opposite mistake is rare:** 1 of 400 tumour-free scans was given a tumour label.
+- **It can be confidently wrong.** In the examples below its scores for "no tumour" were 83% to 99.8%.
+
+![Four tumour scans the model called "no tumour", with heat maps](mistakes.png)
+
+In three of these examples the heat map is mostly away from the bright mass. In the third, it lies on the mass and the answer is still wrong, so a heat map in the right place does not prove a right answer.
+
+### Stress test
+
+![Accuracy as noise, blur, rotation and brightness change](stress_test.png)
+
+On the app's 40 sample scans, strong noise did the most damage: correct answers fell from 35 to 14. Strong blur and a very dark image also hurt. With only 40 scans, small differences may be chance.
+
+## Documentation
+
+- [User guide](USER_GUIDE.md)
+- [How it works](HOW_IT_WORKS.md)
+- [Model card](MODEL_CARD.md)
+- [Troubleshooting](TROUBLESHOOTING.md)
+
 ## Run it
 
 ```bash
@@ -43,6 +70,8 @@ python neuroscan_lab.py train --data path/to/dataset
 The dataset folder needs `Training/<class>/` and `Testing/<class>/`.
 
 ## How it works
+
+![The project in six steps](how_it_works.png)
 
 1. Each image is cropped to the head, padded to a square and resized to 224 × 224. Training and the app use the same steps.
 2. Exact copies are removed, including any training image that also appears in the test set.

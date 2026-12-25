@@ -53,9 +53,11 @@ Grad-CAM measures how strongly each feature map in the last convolutional layer 
 
 | File | Contents |
 |---|---|
-| `neuroscan_model/model.keras` | The trained model |
-| `neuroscan_model/report.json` | Scores, confusion matrix and training curves |
-| `neuroscan_model/samples.npz` | Up to 10 test images per class for the app |
+| `model.keras` | The trained model |
+| `report.json` | Scores, confusion matrix and training curves |
+| `samples.npz` | Up to 10 test images per class for the app |
+
+The app finds these files next to `neuroscan_lab.py` or in a folder called `neuroscan_model`.
 
 ## Main functions
 

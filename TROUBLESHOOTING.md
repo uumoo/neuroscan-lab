@@ -3,7 +3,7 @@
 | What you see | Why | What to do |
 |---|---|---|
 | `numpy.core.multiarray failed to import` or `OpenCV could not start` | OpenCV is too old for your NumPy | `python -m pip install --upgrade "opencv-python-headless>=4.10"` |
-| `No trained model yet` | The `neuroscan_model` folder is missing | Train the model, or copy the folder next to `neuroscan_lab.py` |
+| `No trained model yet` | The model files are missing | Train the model, or put `model.keras`, `report.json` and `samples.npz` next to `neuroscan_lab.py` |
 | `Folder not found: path/to/dataset` | The example path was not replaced | Use the real location of your dataset |
 | `must contain the folders Training and Testing` | The path points to the wrong level | Choose the folder that directly contains both |
 | `streamlit` is not recognised | It is not on your PATH | `python -m streamlit run neuroscan_lab.py` |

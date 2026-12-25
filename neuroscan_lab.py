@@ -31,7 +31,9 @@ except (ImportError, AttributeError) as error:
 
 SIZE = 224
 SEED = 42
-OUT = Path(__file__).resolve().parent / "neuroscan_model"
+HERE = Path(__file__).resolve().parent
+# The model files may sit next to this script or in a neuroscan_model folder
+OUT = HERE if (HERE / "model.keras").exists() else HERE / "neuroscan_model"
 IMAGE_TYPES = {".jpg", ".jpeg", ".png", ".bmp"}
 
 

@@ -9,7 +9,7 @@
 | Input | One grayscale image, 224 × 224 |
 | Output | One score per class, adding up to 100% |
 | Data | [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) by Masoud Nickparvar |
-| Results | See [Results in the README](../README.md#results) |
+| Results | See [Results in the README](README.md#results) |
 
 ## Meant for
 
@@ -32,7 +32,7 @@ No clinician has checked this model, and it has not been tested on patients.
 - **One slice at a time.** A radiologist uses the whole scan, several scan types and the patient's history.
 - **It always answers.** The model picks one of four classes even for a photo of something else. The app warns only about clearly coloured images.
 - **The score is not a probability of being right.** It has not been calibrated.
-- **It can miss tumours.** Check the `notumor` column of the confusion matrix.
+- **It misses tumours.** On the test set it called 64 of 1,178 tumour scans (5.4%) "no tumour". See [Where the model fails](README.md#where-the-model-fails).
 - **Groups were not compared.** Age, sex, scanner and hospital are not recorded, so differences between them are unknown.
 
 ## Privacy
